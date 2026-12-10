@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-234840-4A12-ThreeRowRectangleBlackoutMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $m\\ge 3$, the maximum size of a valid blackout on a three-row grid with $m$ columns is $m+2$. In other words, a valid blackout of size $m+2$ exists, and every valid blackout has size at most $m+2$.",
+          "title": "Pemmasani’s three-row rectangle blackout conjecture",
+          "value": "The conjecture asks for an exact maximum for every width of at least three. Its two clauses require an attaining configuration for the full rectangle family and a uniform upper bound."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $m\\ge 3$，在三行 $m$ 列的格点阵中，合法涂黑的点数最大为 $m+2$。也就是说，存在恰好涂黑 $m+2$ 个点的合法方案，且任一合法方案涂黑的点数都至多为 $m+2$。",
+          "title": "Pemmasani 的三行格点矩形涂黑猜想",
+          "value": "猜想要求对每个至少为三的列数给出精确最大值。它同时要求构造一个能辨识全体矩形的最优涂黑方案，并证明统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arjun Pemmasani"
+        ],
+        "locator": "The Three-Row conjecture in Section 7, using the conventions in Section 2",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey posed the general grid problem in Problem 001 of his Open Problem Collection. Arjun Pemmasani formulated the three-row conjecture in the cited note, which also establishes the difference-set criterion and the two-row Strip Theorem. The fixed Trureturing proof establishes the full three-row conjecture.",
+        "revision": "07d0192426b5aab239d0948ce658465c08eab7f4",
+        "sha256": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7"
+      },
+      "state": "preparing",
+      "target_digest": "77e7b7cdec4bf95c4616e53e1f2381342c3bf1c77937ee33f71407a155029f1d"
+    }
+  }
 }
