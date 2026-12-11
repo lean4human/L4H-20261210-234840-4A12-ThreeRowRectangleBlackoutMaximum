@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $m\\ge 3$, the maximum size of a valid blackout on a three-row grid with $m$ columns is $m+2$. In other words, a valid blackout of size $m+2$ exists, and every valid blackout has size at most $m+2$.\n\n## Source or original work\n\nArjun Pemmasani, Blackouts Preserving Rectangle Identifiability on Grid Points, the Three-Row conjecture in Section 7, using the conventions in Section 2.\n\n## Definitions and assumptions\n\nThe grid consists of the points $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le 3$. A rectangle is identified by its unordered set $C(R)$ of four corners. All nondegenerate Euclidean rectangles with corners on the grid are included, including tilted rectangles and squares.",
+      "id": "grid-and-width",
+      "lean_fragment": "  ∀ m : ℕ, 3 ≤ m →\n    let IsRectangle (C : Finset (Fin m × Fin 3)) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rectangle is identified by its unordered set $C(R)$ of four corners. All nondegenerate Euclidean rectangles with corners on the grid are included, including tilted rectangles and squares.",
+      "id": "rectangle-family",
+      "lean_fragment": "    let IsRectangle (C : Finset (Fin m × Fin 3)) : Prop :=\n      C.card = 4 ∧\n      ∃ a b c d : Fin m × Fin 3,\n        C = {a, b, c, d} ∧\n        (((b.1.val : ℤ) - (a.1.val : ℤ)) *\n            ((c.1.val : ℤ) - (a.1.val : ℤ)) +\n          ((b.2.val : ℤ) - (a.2.val : ℤ)) *\n            ((c.2.val : ℤ) - (a.2.val : ℤ)) = 0) ∧\n        (a.1.val : ℤ) + (d.1.val : ℤ) =\n          (b.1.val : ℤ) + (c.1.val : ℤ) ∧\n        (a.2.val : ℤ) + (d.2.val : ℤ) =\n          (b.2.val : ℤ) + (c.2.val : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A blackout $S$ is a subset of the grid points chosen before the rectangle.",
+      "id": "fixed-blackout",
+      "lean_fragment": "    let ValidBlackout (S : Finset (Fin m × Fin 3)) : Prop :=\n      ∀ C D : Finset (Fin m × Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The visible corners of $R$ are $P_S(R)=C(R)\\setminus S$. The blackout is valid if the map $R\\mapsto P_S(R)$ is injective over all rectangles. The empty set is an allowed presentation.",
+      "id": "presentation-and-injectivity",
+      "lean_fragment": "    let ValidBlackout (S : Finset (Fin m × Fin 3)) : Prop :=\n      ∀ C D : Finset (Fin m × Fin 3),\n        IsRectangle C → IsRectangle D → C \\ S = D \\ S → C = D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $m\\ge 3$, the maximum size of a valid blackout on a three-row grid with $m$ columns is $m+2$. In other words, a valid blackout of size $m+2$ exists, and every valid blackout has size at most $m+2$.",
+      "id": "attainment",
+      "lean_fragment": "    (∃ S : Finset (Fin m × Fin 3),\n      ValidBlackout S ∧ S.card = m + 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $m\\ge 3$, the maximum size of a valid blackout on a three-row grid with $m$ columns is $m+2$. In other words, a valid blackout of size $m+2$ exists, and every valid blackout has size at most $m+2$.",
+      "id": "upper-bound",
+      "lean_fragment": "    (∀ S : Finset (Fin m × Fin 3),\n      ValidBlackout S → S.card ≤ m + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-07d0192426b5aab239d0948ce658465c08eab7f4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact maximum as two proof obligations. For each width of at least three, there must be a valid blackout with two more points than columns, and every valid blackout must have at most that many points.",
+      "credit": "Peter Kagey asked the general grid question in Problem 001. Arjun Pemmasani stated the Three-Row conjecture in Section 7 of his preliminary note and proved the two-row Strip Theorem there. The later Trureturing formalization proves the complete three-row conjecture and credits Hector J. Partridge for the background classification of rectangles on three rows.",
+      "motivation": "Choose points to hide before a rectangle is selected. How many can be hidden while its visible corners still determine the rectangle? The three-row case includes tilted rectangles and asks for a sharp answer at every width of at least three.",
+      "statement": "Prove that for every integer $m\\ge 3$, the maximum size of a valid blackout on a three-row grid with $m$ columns is $m+2$. In other words, a valid blackout of size $m+2$ exists, and every valid blackout has size at most $m+2$.",
+      "title": "Pemmasani’s three-row rectangle blackout conjecture"
+    },
+    "zh": {
+      "contribution": "目标将精确最大值表达为两项证明义务。每个至少为三的列数都须有一个合法方案，其涂黑点数比列数多二，并须证明任一合法方案的涂黑点数至多达到这个值。",
+      "credit": "Peter Kagey 在开放问题集第 001 题提出任意矩形格点阵的母题。Arjun Pemmasani 在预备稿第七节提出三行猜想，并在同一篇预备稿中证明双行条带定理。此后三行情形的完整形式化证明由 Trureturing 给出，其中将三行矩形分类的背景结果归功于 Hector J. Partridge。",
+      "motivation": "先决定涂黑哪些格点，再由对方选择矩形。最多能涂黑多少点，仍可从可见角点唯一认出矩形？三行情形包括倾斜矩形，并要求对每个至少为三的列数给出精确最大值。",
+      "statement": "证明对每个整数 $m\\ge 3$，在三行 $m$ 列的格点阵中，合法涂黑的点数最大为 $m+2$。也就是说，存在恰好涂黑 $m+2$ 个点的合法方案，且任一合法方案涂黑的点数都至多为 $m+2$。",
+      "title": "Pemmasani 的三行格点矩形涂黑猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234840-4A12-ThreeRowRectangleBlackoutMaximum",
+  "review_scope": {
+    "boundary_cases": "Width three is included. Widths below three do not fall within the conjecture. The full rectangle predicate includes tilted squares as well as axis-aligned rectangles. Empty presentations are permitted and two distinct rectangles cannot both have one under a valid blackout.",
+    "correspondence": {
+      "conclusion": "For each admitted width, some valid blackout contains the width plus two points, and every valid blackout contains at most the width plus two points.",
+      "correspondence": "Translating both zero-based natural coordinates by one gives the grid of Section 2. Four distinct corners, perpendicular adjacent displacements over the integers and the parallelogram equations are equivalent to a nondegenerate Euclidean rectangle. Equality after deleting the same blackout implies equality of corner sets.",
+      "definitions": "A grid point has one column coordinate and one row coordinate. Rectangles are unordered four-corner sets of positive area. Fix a subset of the grid as the blackout and present each rectangle by deleting its hidden corners. Validity means these presentations distinguish every pair of rectangles, including when a presentation is empty.",
+      "hypotheses": "The width is an integer of at least three and the number of rows is exactly three. The same blackout is tested on all nondegenerate rectangles with grid corners, including squares and tilted rectangles.",
+      "reviewer": "site-review-dcsWlQENJ3OgWTP-GDFf8BdJ-7t1ctJdkVkRFFLq3R4",
+      "scope": "The source is Pemmasani’s independently stated Three-Row conjecture. Kagey’s arbitrary-grid question is its context. The fixed Trureturing theorem of the same scope supplies the subsequent positive proof.",
+      "source_statement": "Pemmasani explicitly conjectures in Section 7 that for every width of at least three the maximum size of a valid blackout on three rows is the width plus two. Section 2 specifies the grid and the validity test."
+    },
+    "dependencies": "The target imports Mathlib and defines both geometric rectangles and validity locally. Source computations, the two-row theorem and the difference-set lemma provide context. The later fixed Trureturing theorem supplies a proof of the whole proposition.",
+    "domains": "The width is natural. Points belong to the finite product of columns and three rows. Blackouts and unordered corner sets range over finite subsets of this product. The dot product and parallelogram equations use integer coordinate arithmetic.",
+    "nonvacuity": "At each admitted width the grid has rectangles, and the empty blackout is valid since it presents each rectangle by its entire corner set. The attainment clause separately requires a valid blackout of the asserted extremal size.",
+    "preparer": "site-publication-07d0192426b5aab239d0948ce658465c08eab7f4",
+    "reviewer": "site-review-dcsWlQENJ3OgWTP-GDFf8BdJ-7t1ctJdkVkRFFLq3R4",
+    "source_sha256": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7",
+    "target_digest": "77e7b7cdec4bf95c4616e53e1f2381342c3bf1c77937ee33f71407a155029f1d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arjun Pemmasani"
+    ],
+    "locator": "The Three-Row conjecture in Section 7, using the conventions in Section 2",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey posed the general grid problem in Problem 001 of his Open Problem Collection. Arjun Pemmasani formulated the three-row conjecture in the cited note, which also establishes the difference-set criterion and the two-row Strip Theorem. The fixed Trureturing proof establishes the full three-row conjecture.",
+    "revision": "07d0192426b5aab239d0948ce658465c08eab7f4",
+    "sha256": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7"
+  },
+  "source_digest": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7",
+  "sources": {
+    "README.md": {
+      "sha256": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 3 ≤ m →\n    let IsRectangle (C : Finset (Fin m × Fin 3)) : Prop :=\n      C.card = 4 ∧\n      ∃ a b c d : Fin m × Fin 3,\n        C = {a, b, c, d} ∧\n        (((b.1.val : ℤ) - (a.1.val : ℤ)) *\n            ((c.1.val : ℤ) - (a.1.val : ℤ)) +\n          ((b.2.val : ℤ) - (a.2.val : ℤ)) *\n            ((c.2.val : ℤ) - (a.2.val : ℤ)) = 0) ∧\n        (a.1.val : ℤ) + (d.1.val : ℤ) =\n          (b.1.val : ℤ) + (c.1.val : ℤ) ∧\n        (a.2.val : ℤ) + (d.2.val : ℤ) =\n          (b.2.val : ℤ) + (c.2.val : ℤ)\n    let ValidBlackout (S : Finset (Fin m × Fin 3)) : Prop :=\n      ∀ C D : Finset (Fin m × Fin 3),\n        IsRectangle C → IsRectangle D → C \\ S = D \\ S → C = D\n    (∃ S : Finset (Fin m × Fin 3),\n      ValidBlackout S ∧ S.card = m + 2) ∧\n    (∀ S : Finset (Fin m × Fin 3),\n      ValidBlackout S → S.card ≤ m + 2)\n",
+    "state": "preparing",
+    "target_digest": "77e7b7cdec4bf95c4616e53e1f2381342c3bf1c77937ee33f71407a155029f1d"
+  },
+  "target_id": "proposition"
+}

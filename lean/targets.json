@@ -24,6 +24,30 @@
           "value": "猜想要求对每个至少为三的列数给出精确最大值。它同时要求构造一个能辨识全体矩形的最优涂黑方案，并证明统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Width three is included. Widths below three do not fall within the conjecture. The full rectangle predicate includes tilted squares as well as axis-aligned rectangles. Empty presentations are permitted and two distinct rectangles cannot both have one under a valid blackout.",
+        "correspondence": {
+          "conclusion": "For each admitted width, some valid blackout contains the width plus two points, and every valid blackout contains at most the width plus two points.",
+          "correspondence": "Translating both zero-based natural coordinates by one gives the grid of Section 2. Four distinct corners, perpendicular adjacent displacements over the integers and the parallelogram equations are equivalent to a nondegenerate Euclidean rectangle. Equality after deleting the same blackout implies equality of corner sets.",
+          "definitions": "A grid point has one column coordinate and one row coordinate. Rectangles are unordered four-corner sets of positive area. Fix a subset of the grid as the blackout and present each rectangle by deleting its hidden corners. Validity means these presentations distinguish every pair of rectangles, including when a presentation is empty.",
+          "hypotheses": "The width is an integer of at least three and the number of rows is exactly three. The same blackout is tested on all nondegenerate rectangles with grid corners, including squares and tilted rectangles.",
+          "reviewer": "site-review-dcsWlQENJ3OgWTP-GDFf8BdJ-7t1ctJdkVkRFFLq3R4",
+          "scope": "The source is Pemmasani’s independently stated Three-Row conjecture. Kagey’s arbitrary-grid question is its context. The fixed Trureturing theorem of the same scope supplies the subsequent positive proof.",
+          "source_statement": "Pemmasani explicitly conjectures in Section 7 that for every width of at least three the maximum size of a valid blackout on three rows is the width plus two. Section 2 specifies the grid and the validity test."
+        },
+        "dependencies": "The target imports Mathlib and defines both geometric rectangles and validity locally. Source computations, the two-row theorem and the difference-set lemma provide context. The later fixed Trureturing theorem supplies a proof of the whole proposition.",
+        "domains": "The width is natural. Points belong to the finite product of columns and three rows. Blackouts and unordered corner sets range over finite subsets of this product. The dot product and parallelogram equations use integer coordinate arithmetic.",
+        "evidence": {
+          "audit_sha256": "a3f081faad02c7f154acc50ae79ffbfcb0736a360632a6a5fdfb7d76075418c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "106ad8a3c86559df53a9fb61ca0ffed502dae63dcb0fb081acf493de84b95fad"
+        },
+        "nonvacuity": "At each admitted width the grid has rectangles, and the empty blackout is valid since it presents each rectangle by its entire corner set. The attainment clause separately requires a valid blackout of the asserted extremal size.",
+        "preparer": "site-publication-07d0192426b5aab239d0948ce658465c08eab7f4",
+        "reviewer": "site-review-dcsWlQENJ3OgWTP-GDFf8BdJ-7t1ctJdkVkRFFLq3R4",
+        "source_sha256": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7",
+        "target_digest": "77e7b7cdec4bf95c4616e53e1f2381342c3bf1c77937ee33f71407a155029f1d"
+      },
       "source": {
         "authors": [
           "Arjun Pemmasani"
@@ -34,7 +58,7 @@
         "revision": "07d0192426b5aab239d0948ce658465c08eab7f4",
         "sha256": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77e7b7cdec4bf95c4616e53e1f2381342c3bf1c77937ee33f71407a155029f1d"
     }
   }

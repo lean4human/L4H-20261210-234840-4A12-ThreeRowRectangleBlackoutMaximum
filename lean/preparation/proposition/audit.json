@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inclusive comparison admits width three, including its middle row and middle column. Smaller widths are outside the claim.",
+      "clause": "grid-and-width",
+      "conclusion": "The subsequent existence and upper-bound clauses both apply to this same grid at each admitted width.",
+      "definitions": "The first factor is the column index and the second is the row index. Incrementing both indices identifies the Lean points with the paper’s one-based pairs.",
+      "dependencies": "Only the standard natural number and finite index types are needed to represent the grid and width.",
+      "hypotheses": "The width threshold is the sole numeric hypothesis. The second factor fixes the number of rows at three.",
+      "nonvacuity": "For every admitted width the first two columns and first two rows furnish four corners of a rectangle.",
+      "quantifiers": "The universal width binder takes every natural number and applies the same bound of at least three as the paper.",
+      "scope_and_credit": "Section 2 gives Pemmasani’s grid conventions, and the Three-Row conjecture in Section 7 selects the three-row case of Kagey’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality excludes repeated corners and the nonzero perpendicular sides exclude zero area. The predicate includes tilted and axis-aligned squares.",
+      "clause": "rectangle-family",
+      "conclusion": "A valid witness gives a nondegenerate Euclidean rectangle. Conversely label the corners of any such rectangle by a vertex, its neighbors and its opposite vertex to obtain the equations.",
+      "definitions": "The cardinality forces four distinct points. The integer displacement vectors from the first vertex are perpendicular, and the two coordinate equalities identify the fourth point of their parallelogram.",
+      "dependencies": "The definition encodes Euclidean geometry directly over integer coordinates. Translating the coordinate origin preserves each difference and each parallelogram equation.",
+      "hypotheses": "All four corners are grid points. No restriction on slope or on equality of the two side lengths is imposed.",
+      "nonvacuity": "Two distinct rows and columns already supply an axis-aligned rectangle, and the three by three subgrid has a diamond centered at its middle point.",
+      "quantifiers": "Each candidate corner set is tested for a labeling by a vertex, its two neighbors and the opposite vertex. The labeling is an existential witness.",
+      "scope_and_credit": "This is the full rectangle class of Pemmasani’s Section 2. Partridge’s classification appears in the later proof as geometric background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite-set domain permits the empty blackout and lets the validity predicate decide whether any other subset is valid.",
+      "clause": "fixed-blackout",
+      "conclusion": "Validity is a property of the whole chosen subset and is tested by comparing all rectangle presentations under that choice.",
+      "definitions": "A blackout has finite-set type over the grid product, so each and every possible choice is a subset of grid points.",
+      "dependencies": "The quantifier order and finite-set type encode this rule directly from the source without requiring an external classification.",
+      "hypotheses": "The same subset is held fixed for all rectangles at that width, in accord with the order of play.",
+      "nonvacuity": "The empty blackout preserves the full corner set of every rectangle, giving at least one valid choice at each admitted width.",
+      "quantifiers": "Fix one finite subset before choosing either of the two corner sets tested in the inner universal quantifier.",
+      "scope_and_credit": "The fixed choice follows the order of play in Pemmasani’s introduction and the blackout convention of Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set difference may be empty. With injectivity, two fully hidden rectangles with distinct corner sets would violate the implication.",
+      "clause": "presentation-and-injectivity",
+      "conclusion": "Equal presentations force equal original corner sets, which expresses injectivity on the full rectangle class.",
+      "definitions": "Finite-set difference gives the visible corners after deleting exactly the points in the chosen blackout.",
+      "dependencies": "The definition directly implements set difference and equality. The paper’s difference-set characterization is a derived equivalent criterion.",
+      "hypotheses": "The antecedent assumes both sets are rectangles and that deleting the same blackout gives equal corner sets of visible points.",
+      "nonvacuity": "The predicate is satisfied by the empty blackout even though there are distinct rectangles at each admitted width.",
+      "quantifiers": "For each fixed blackout, compare every ordered pair of corner sets subject to both sets being rectangles.",
+      "scope_and_credit": "Section 2 defines the presentation map and explicitly allows the empty presentation, with the consequence recorded in its remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold includes width three, where the clause asks for a valid blackout of five points.",
+      "clause": "attainment",
+      "conclusion": "There is a valid blackout with exactly two more points than columns, so the proposed maximum is attained.",
+      "definitions": "Its size is the cardinality of the subset of hidden points and its validity tests the full family of rectangles.",
+      "dependencies": "Section 7 asserts the extremal equality. The later formal proof supplies attainment uniformly by establishing validity and counting the union.",
+      "hypotheses": "The witness is required at each admitted width and must satisfy the same validity predicate used by the upper-bound clause.",
+      "nonvacuity": "This existence clause requires an actual valid subset of the asserted size. The fixed theorem supplies one by taking a boundary row and a boundary column.",
+      "quantifiers": "The existence of a blackout is quantified separately for every width of at least three.",
+      "scope_and_credit": "This obligation belongs to Pemmasani’s three-row conjecture and is proved by the same frozen upstream declaration as the upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive inequality allows optimal blackouts to meet the bound and covers width three with the same comparison.",
+      "clause": "upper-bound",
+      "conclusion": "The count is at most the width plus two. Together with attainment this gives precisely the maximum asserted in the paper.",
+      "definitions": "The count is the cardinality of the hidden subset. The hypothesis uses the previously defined injectivity requirement.",
+      "dependencies": "The target states the uniform inequality. The fixed proof derives it from rectangle collisions and finite-set counting over all widths in the domain.",
+      "hypotheses": "The comparison is required of each valid blackout, with no additional condition on configuration or orientation.",
+      "nonvacuity": "There are valid blackouts at every admitted width, and the existence clause exhibits one on which the bound is sharp.",
+      "quantifiers": "At each admitted width the conclusion quantifies over every subset of grid points used as a blackout.",
+      "scope_and_credit": "The bound is the other obligation in the Three-Row conjecture. The proof credits Pemmasani’s repeated-row-pair idea from the two-row Strip Theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "106ad8a3c86559df53a9fb61ca0ffed502dae63dcb0fb081acf493de84b95fad",
+  "repository": "lean4human/L4H-20261210-234840-4A12-ThreeRowRectangleBlackoutMaximum",
+  "reviewer_operation": "site-review-dcsWlQENJ3OgWTP-GDFf8BdJ-7t1ctJdkVkRFFLq3R4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 7 states an exact maximum for every width of at least three. Section 2 supplies the one-based grid, the full nondegenerate rectangle class, the fixed blackout and injectivity after deleting hidden corners, with empty presentations admitted. Each condition is represented in the target. Its two conjuncts require a valid blackout attaining the proposed size and impose the same size as an upper bound on every valid blackout, so together they recover the precise extremal equality.",
+  "source_digest": "a6377813819ac6b74a8c83d28ae2fe2a3ffa46789da20b3ee872efbb20f499c7",
+  "target_id": "proposition"
+}
